@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep the clinic presentation as a single landing page with section anchors; treatment and appointment information use accessible Radix dialogs to avoid unnecessary navigation.
+- Use semantic navy, ivory and ink tokens in src/styles.css; imagery uses CDN asset pointers to keep media out of the repository.
+- Appointment actions are direct phone/WhatsApp enquiries, not confirmed bookings; never show a successful reservation without a real scheduling service.
+- Clearly distinguish illustrative concept imagery from actual clinic and patient photographs; do not invent reviews, clinicians or treatment results.
