@@ -2,9 +2,10 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, Clock3, HeartHandshake, MapPin, Menu, MessageCircle, Phone, ShieldCheck, Sparkles, X } from 'lucide-react';
-import reception from '../assets/clinic-reception.asset.json';
-import treatment from '../assets/clinic-treatment.asset.json';
-import smile from '../assets/clinic-smile.asset.json';
+// Use repository-local images: Lovable's /__l5e asset proxy is not available on GitHub Pages.
+const reception = { url: `${import.meta.env.BASE_URL}clinic-reception.png` };
+const treatment = { url: `${import.meta.env.BASE_URL}clinic-treatment.png` };
+const smile = { url: `${import.meta.env.BASE_URL}clinic-smile.png` };
 
 const clinicName = 'Turkish Esthetic Dental Clinic';
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Turkish+Esthetic+Dental+Clinic+Kansanga+Kampala';
