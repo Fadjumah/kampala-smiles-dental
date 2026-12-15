@@ -41,6 +41,9 @@ jobs:
       - name: Verify static entry point
         run: test -s dist/client/index.html
 
+      - name: Add static fallback page
+        run: cp dist/client/index.html dist/client/404.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
