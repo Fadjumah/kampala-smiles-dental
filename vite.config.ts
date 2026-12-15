@@ -9,10 +9,24 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const isGitHubPagesBuild = process.env.GITHUB_ACTIONS === "true";
+
 export default defineConfig({
+  // GitHub Pages serves this project from /kampala-smiles-dental/.
+  // Keep local development at the normal root URL.
+  vite: {
+    base: isGitHubPagesBuild ? "/kampala-smiles-dental/" : "/",
+  },
+  // GitHub Pages cannot run a Nitro server. In CI, emit a prerendered static
+  // site instead; Lovable retains its existing Nitro-backed build locally.
+  nitro: isGitHubPagesBuild ? false : undefined,
   tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
     server: { entry: "server" },
+    prerender: {
+      enabled: isGitHubPagesBuild,
+      crawlLinks: true,
+      failOnError: true,
+    },
+    pages: isGitHubPagesBuild ? [{ path: "/" }] : [],
   },
 });
