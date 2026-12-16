@@ -520,7 +520,8 @@ footer { background: var(--secondary); padding: 48px 0 20px; }
 
 /* Four-image, smooth right-to-left dental care carousel */
 .veneer-showcase { position:relative; width:100%; height:420px; overflow:hidden; border-radius:9px; isolation:isolate; background:#172b42; box-shadow:0 24px 65px rgba(14,31,51,.18); }
-.veneer-showcase-track { position:absolute; inset:0 auto 0 0; display:flex; width:500%; height:100%; animation:veneerSlideLeft 24s infinite; will-change:transform; }
+.veneer-showcase-track { position:absolute; inset:0 auto 0 0; display:flex; width:500%; height:100%; animation:veneerSlideLeft 24s infinite; animation-play-state:paused; will-change:transform; }
+.veneer-showcase.is-animating .veneer-showcase-track { animation-play-state:running; }
 .veneer-slide { position:relative; flex:0 0 20%; width:20%; height:100%; overflow:hidden; }
 .veneer-slide img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
 .veneer-showcase-shade { position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(9,22,37,.02) 30%,rgba(9,22,37,.72) 100%); }
@@ -529,7 +530,8 @@ footer { background: var(--secondary); padding: 48px 0 20px; }
 .veneer-showcase-caption strong { font-family:inherit; font-size:clamp(21px,2.7vw,30px); line-height:1.15; font-weight:500; letter-spacing:-.7px; }
 .veneer-showcase-caption small { font-size:10px; color:rgba(255,255,255,.8); letter-spacing:.5px; }
 .veneer-showcase-pagination { position:absolute; z-index:3; top:22px; right:22px; display:flex; gap:6px; }
-.veneer-showcase-pagination i { display:block; width:21px; height:3px; border-radius:4px; background:rgba(255,255,255,.38); animation:veneerProgress 24s linear infinite; }
+.veneer-showcase-pagination i { display:block; width:21px; height:3px; border-radius:4px; background:rgba(255,255,255,.38); animation:veneerProgress 24s linear infinite; animation-play-state:paused; }
+.veneer-showcase.is-animating .veneer-showcase-pagination i { animation-play-state:running; }
 .veneer-showcase-pagination i:nth-child(2) { animation-delay:6s; }
 .veneer-showcase-pagination i:nth-child(3) { animation-delay:12s; }
 .veneer-showcase-pagination i:nth-child(4) { animation-delay:18s; }
