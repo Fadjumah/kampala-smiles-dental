@@ -329,9 +329,15 @@ footer { background: var(--secondary); padding: 48px 0 20px; }
 .footer-links>a { font-size: 10px; display: flex; align-items: center; gap: 5px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 8px; color: var(--muted-foreground); }
 .concept-note { font-size: 7px; line-height: 1.8; color: var(--muted-foreground); margin: 17px 0 0; }
-.floating-whatsapp { position: fixed; z-index: 20; bottom: 24px; right: 24px; background: var(--whatsapp); color: var(--inverse); width: 54px; height: 54px; border-radius: 99px; box-shadow: var(--shadow-soft); display: flex; align-items: center; justify-content: center; transition: transform .2s; }
-.floating-whatsapp>span { display: none; }
-.floating-whatsapp:hover { transform: translateY(-3px); }
+.floating-contact-wrap { position:fixed; z-index:50; left:24px; bottom:24px; }
+.floating-phone,.floating-whatsapp { width:56px; height:56px; border:0; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; box-shadow:0 12px 30px rgba(14,31,51,.22); transition:transform .2s,box-shadow .2s; }
+.floating-phone { background:var(--primary); padding:0; }
+.floating-whatsapp { position:fixed; z-index:50; right:24px; bottom:24px; background:#25D366; color:white; }
+.floating-phone:hover,.floating-whatsapp:hover { transform:scale(1.1); box-shadow:0 16px 36px rgba(14,31,51,.28); }
+.floating-phone-menu { position:absolute; left:0; bottom:70px; min-width:205px; padding:13px 15px; border:1px solid var(--border); border-radius:10px; background:var(--background); color:var(--foreground); box-shadow:0 14px 35px rgba(14,31,51,.18); animation:fadeIn .18s ease-out; }
+.floating-phone-menu p { margin:0 0 8px; color:var(--muted-foreground); font-size:10px; font-weight:600; }
+.floating-phone-menu a { display:flex; align-items:center; gap:9px; padding:5px 0; font-size:13px; font-weight:550; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
 .modal-overlay { position: fixed; inset: 0; z-index: 50; background: oklch(0.14 0.019 253 / 65%); backdrop-filter: blur(6px); }
 .clinic-modal { position: fixed; z-index: 51; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(470px, calc(100% - 32px)); max-height: 90dvh; overflow-y: auto; border-radius: 14px; background: var(--background); padding: 38px; display: grid; gap: 17px; box-shadow: var(--shadow-soft); }
 .modal-close { position: absolute; right: 16px; top: 16px; border: 0; background: transparent; padding: 4px; color: var(--muted-foreground); }
@@ -424,7 +430,9 @@ footer { background: var(--secondary); padding: 48px 0 20px; }
   .footer-links { min-width: 0; }
   .footer-bottom { flex-direction: column; gap: 8px; }
   .concept-note { padding-right: 30px; font-size: 8px; }
-  .floating-whatsapp { width: 49px; height: 49px; right: 17px; bottom: 17px; }
+  .floating-contact-wrap { left: 17px; bottom: 17px; }
+  .floating-phone,.floating-whatsapp { width: 52px; height: 52px; }
+  .floating-whatsapp { right: 17px; bottom: 17px; }
   .clinic-modal { padding: 32px 25px; }
   .clinic-modal h2 { font-size: 27px; }
 }
