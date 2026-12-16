@@ -27,6 +27,6 @@ export default defineConfig({
       crawlLinks: true,
       failOnError: true,
     },
-    pages: isGitHubPagesBuild ? [{ path: "/" }] : [],
+    pages: isGitHubPagesBuild ? [{ path: "/" }, { path: "/treatments" }, { path: "/clinic" }, { path: "/patient-care" }, { path: "/contact" }] : [],
   },
 });
