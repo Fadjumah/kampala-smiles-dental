@@ -253,7 +253,12 @@ h2 { margin: 13px 0 0; font-size: 41px; line-height: 1.2; letter-spacing: -1.3px
 .heading-aside p, p.heading-aside { font-size: 11px; line-height: 1.9; color: var(--muted-foreground); margin: 0 0 18px; }
 .text-link { display: inline-flex; align-items: center; gap: 15px; font-size: 11px; font-weight: 550; background: transparent; border: 0; color: var(--primary); padding: 0 0 6px; border-bottom: 1px solid var(--border); }
 .text-link:hover { border-color: var(--primary); }
-.treatment-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 21px; }
+.treatment-carousel-viewport { width:100%; overflow:hidden; }
+.treatment-grid { display:flex; width:200%; gap:0; }
+.treatment-card { flex:0 0 12.5%; min-width:0; padding-right:21px; }
+.treatment-carousel-viewport.is-animating .treatment-grid { animation:treatmentCarouselLeft 32s linear infinite; will-change:transform; }
+.treatment-carousel-viewport.is-animating:hover .treatment-grid { animation-play-state:paused; }
+@keyframes treatmentCarouselLeft { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 .treatment-card { text-align: left; border: 0; padding: 0; background: transparent; color: var(--foreground); }
 .treatment-image { position: relative; aspect-ratio: .87; overflow: hidden; border-radius: 5px; background: var(--muted); }
 .treatment-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, oklch(0.14 0.02 253 / 32%), transparent 40%); }
@@ -395,7 +400,8 @@ footer { background: var(--secondary); padding: 48px 0 20px; }
   h2 { font-size: 34px; letter-spacing: -1px; }
   .heading-aside p, p.heading-aside { margin: 0 0 12px; font-size: 11px; }
   .eyebrow { font-size: 8px; letter-spacing: 1.8px; }
-  .treatment-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 27px 15px; }
+  .treatment-grid { width:400%; }
+  .treatment-card { flex-basis:12.5%; padding-right:15px; }
   .treatment-image { aspect-ratio: .83; }
   .card-arrow { width: 29px; height: 29px; top: 9px; right: 9px; }
   .treatment-copy { padding-top: 14px; }
@@ -541,44 +547,9 @@ footer { background: var(--secondary); padding: 48px 0 20px; }
 @media(max-width:760px) { .veneer-showcase { height:340px; } .veneer-showcase-caption { left:22px; right:22px; bottom:25px; } }
 @media(prefers-reduced-motion:reduce) { .veneer-showcase-track,.veneer-showcase-pagination i { animation:none; } .veneer-showcase-track { transform:none; } .veneer-slide:not(:first-child) { display:none; } }
 
-/* Homepage images: premium right-to-left slide reveal, matching the Patient Care motion */
-.hero-image,
-.treatment-image,
-.clinic-picture,
-.smile-banner > img {
-  animation: homepageImageSlideIn 1.25s cubic-bezier(.22,.72,.18,1) both;
-  will-change: clip-path, transform, opacity;
-}
-.hero-image { animation-delay: .08s; }
-.treatment-card:nth-child(1) .treatment-image { animation-delay: .12s; }
-.treatment-card:nth-child(2) .treatment-image { animation-delay: .22s; }
-.treatment-card:nth-child(3) .treatment-image { animation-delay: .32s; }
-.treatment-card:nth-child(4) .treatment-image { animation-delay: .42s; }
-.clinic-picture { animation-delay: .18s; }
-.smile-banner > img { animation-delay: .25s; }
 
-@keyframes homepageImageSlideIn {
-  from {
-    opacity: .72;
-    clip-path: inset(0 0 0 100%);
-    transform: translateX(4%) scale(1.025);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: translateX(0) scale(1);
-  }
-}
-
+/* Respect reduced-motion preferences while keeping the original four treatment cards visible. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-image,
-  .treatment-image,
-  .clinic-picture,
-  .smile-banner > img {
-    animation: none;
-    clip-path: none;
-    transform: none;
-    opacity: 1;
-  }
+  .treatment-carousel-viewport.is-animating .treatment-grid { animation:none; transform:none; }
+  .treatment-card:nth-child(n+5) { display:none; }
 }
-
