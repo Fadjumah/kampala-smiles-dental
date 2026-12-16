@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Website architecture
-- Keep the clinic presentation as a single landing page with section anchors; treatment and appointment information use accessible Radix dialogs to avoid unnecessary navigation.
-- Use semantic navy, ivory and ink tokens in src/styles.css; imagery uses CDN asset pointers to keep media out of the repository.
+- Use separate, directly addressable routes for Home, Treatments, Our Clinic, Patient Care and Contact. Header and footer navigation must link to these pages rather than scrolling to homepage sections.
+- Use semantic navy, ivory and ink tokens in src/styles.css; use repository-local image assets with descriptive alt text.
 - Appointment actions are direct phone/WhatsApp enquiries, not confirmed bookings; never show a successful reservation without a real scheduling service.
 - Clearly distinguish illustrative concept imagery from actual clinic and patient photographs; do not invent reviews, clinicians or treatment results.
