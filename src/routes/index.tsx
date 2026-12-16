@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock3, HeartHandshake, MapPin, Menu, MessageCircle, Phone, ShieldCheck, Sparkles, X } from 'lucide-react';
 // Use repository-local images: Lovable's /__l5e asset proxy is not available on GitHub Pages.
@@ -55,7 +55,21 @@ function Index() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [activeTreatment, setActiveTreatment] = useState<number | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const [treatmentsInView, setTreatmentsInView] = useState(false);
+  const treatmentSectionRef = useRef<HTMLElement | null>(null);
   useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    const section = treatmentSectionRef.current;
+    if (!section || treatmentsInView) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setTreatmentsInView(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.12 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [treatmentsInView]);
   const selected = activeTreatment === null ? undefined : services[activeTreatment];
   return <div id="home" data-testid={hydrated ? 'clinic-ready' : 'clinic-loading'}>
     <div className="topbar"><div className="container topbar-inner"><span><strong>Dental care in Kampala</strong><i />Kansanga, Ggaba Road</span><a href={mapUrl} target="_blank" rel="noreferrer"><MapPin size={12} /> Get directions <ArrowUpRight size={12} /></a><span className="topbar-right"><HeartHandshake size={13} /> Your smile. Our passion.</span></div></div>
@@ -68,7 +82,18 @@ function Index() {
       <main className="hero container"><div className="hero-copy"><span className="eyebrow hero-eyebrow"><span /> DENTAL CLINIC IN KAMPALA</span><h1>A New <em>Smile,</em><br />A New <em>Confidence.</em></h1><p>Thoughtful dental care. Beautiful, healthy smiles.<br className="desktop-break" /> Right here in the heart of Kansanga.</p><div className="hero-actions"><button className="pill solid-light" onClick={() => setBookingOpen(true)}><CalendarDays size={17} /> Book an Appointment <ArrowUpRight size={16} /></button><a className="pill glass" href={`${import.meta.env.BASE_URL}treatments/`}>Explore Treatments <ArrowUpRight size={17} /></a></div></div><div className="hero-bottom"><span>KANSANGA, KAMPALA <i /> DENTAL CARE <i /> HEALTHY SMILES</span><a href={`${import.meta.env.BASE_URL}treatments/`}>SCROLL TO DISCOVER <ArrowDown size={15} /></a><span className="hero-bottom-note">Care that puts you first.</span></div></main>
     </div>
     <section className="care-strip"><div className="container care-strip-inner"><div><ShieldCheck /><span>Comfort-focused care<small>A reassuring approach at every step</small></span></div><div><Sparkles /><span>A smile that feels like you<small>Personalised to your dental needs</small></span></div><div><MapPin /><span>Right here in Kansanga<small>Ggaba Road, near KIU</small></span></div></div></section>
-    <section id="treatments" className="section treatments-section"><div className="container"><div className="section-heading"><div><span className="eyebrow">CARE FOR EVERY SMILE</span><h2>Modern Care,<br /><em>Healthy Smiles.</em></h2></div><div className="heading-aside"><p>From everyday dental care to a more confident smile.<br />Your journey starts with a conversation.</p><a className="text-link" href={`${import.meta.env.BASE_URL}treatments/`}>Explore our treatments <ArrowUpRight size={17} /></a></div></div><div id="treatment-cards" className="treatment-grid">{services.map((service, index) => <button key={service.title} className="treatment-card" onClick={() => setActiveTreatment(index)} aria-label={`Learn about ${service.title}`}><div className="treatment-image"><img src={service.image} alt={`Dental clinic photograph for ${service.title}`} width={1472} height={1104} loading="lazy" style={{ objectPosition: service.position }} /><span className="card-arrow"><ArrowUpRight size={21} /></span><span className="image-index">0{index + 1}</span></div><div className="treatment-copy"><span className="eyebrow">{service.category}</span><h3>{service.title}</h3><p>{service.description}</p></div></button>)}</div><div className="treatment-foot"><span>Treatment suitability is determined after a dental assessment.</span><button className="text-link" onClick={() => setBookingOpen(true)}>Not sure where to start? Let’s talk <ArrowRight size={16} /></button></div></div></section>
+    <section id="treatments" ref={treatmentSectionRef} className="section treatments-section"><div className="container"><div className="section-heading"><div><span className="eyebrow">CARE FOR EVERY SMILE</span><h2>Modern Care,<br /><em>Healthy Smiles.</em></h2></div><div className="heading-aside"><p>From everyday dental care to a more confident smile.<br />Your journey starts with a conversation.</p><a className="text-link" href={`${import.meta.env.BASE_URL}treatments/`}>Explore our treatments <ArrowUpRight size={17} /></a></div></div><div id="treatment-cards" className={`treatment-carousel-viewport ${treatmentsInView ? 'is-animating' : ''}`} aria-label="Featured dental treatments">
+      <div className="treatment-grid">
+        {[...services, ...services].map((service, slideIndex) => {
+          const index = slideIndex % services.length;
+          const duplicate = slideIndex >= services.length;
+          return <button key={`${service.title}-${slideIndex}`} className="treatment-card" onClick={() => setActiveTreatment(index)} aria-label={`Learn about ${service.title}`} tabIndex={duplicate ? -1 : 0} aria-hidden={duplicate}>
+            <div className="treatment-image"><img src={service.image} alt={duplicate ? '' : `Dental clinic photograph for ${service.title}`} width={1472} height={1104} loading={slideIndex < services.length ? 'eager' : 'lazy'} style={{ objectPosition: service.position }} /><span className="card-arrow"><ArrowUpRight size={21} /></span><span className="image-index">0{index + 1}</span></div>
+            <div className="treatment-copy"><span className="eyebrow">{service.category}</span><h3>{service.title}</h3><p>{service.description}</p></div>
+          </button>;
+        })}
+      </div>
+    </div><div className="treatment-foot"><span>Treatment suitability is determined after a dental assessment.</span><button className="text-link" onClick={() => setBookingOpen(true)}>Not sure where to start? Let’s talk <ArrowRight size={16} /></button></div></div></section>
     <section id="our-clinic" className="section clinic-section"><div className="container clinic-grid"><div className="clinic-picture"><img src={reception.url} width={1792} height={1008} loading="lazy" alt="Concept interior showing the calm atmosphere envisioned for the clinic" /><div className="picture-caption"><MapPin size={17} /><span>Kansanga, Kampala<small>Close to you. Focused on you.</small></span></div><span className="image-label">A VISION OF BETTER DENTAL CARE</span></div><div className="clinic-copy"><span className="eyebrow">WELCOME TO TURKISH ESTHETIC</span><h2>More Than Dentistry.<br /><em>A Personal Experience.</em></h2><p>A healthy smile begins with feeling understood. At Turkish Esthetic Dental Clinic, your visit is an opportunity to talk about your concerns and explore the right care for you.</p><p>Located along Ggaba Road near Kampala International University, the clinic brings dental care closer to the Kansanga community.</p><div className="clinic-checks"><span><Check size={16} /> Care tailored to your needs</span><span><Check size={16} /> Clear conversations about treatment</span><span><Check size={16} /> Convenient Kansanga location</span></div><a className="pill solid-navy" href={`${import.meta.env.BASE_URL}contact/`}>Discover your next step <ArrowUpRight size={17} /></a></div></div></section>
     <section id="patient-care" className="section journey-section"><div className="container"><div className="section-heading"><div><span className="eyebrow">YOUR COMFORT, AT EVERY STEP</span><h2>A Better Dental Experience.<br /><em>From the First Hello.</em></h2></div><p className="heading-aside">Simple steps. Clear guidance.<br />A little more confidence along the way.</p></div><div className="journey-grid">{[['01', 'Let’s get acquainted', 'Tell the clinic what’s on your mind. Ask questions and arrange a time to visit.', MessageCircle], ['02', 'Understand your smile', 'Meet your dentist, discuss your concerns, and explore your treatment options.', Tooth], ['03', 'Take the next step', 'Make an informed decision about your care, with guidance on what comes next.', HeartHandshake]].map(([number, title, text, Icon]) => { const StepIcon = Icon as typeof Tooth; return <div className="journey-card" key={String(number)}><div className="journey-top"><span>{String(number)}</span><StepIcon size={25} strokeWidth={1.3} /></div><h3>{String(title)}</h3><p>{String(text)}</p></div>; })}</div></div></section>
     <section className="smile-banner"><img src={smile.url} alt="Illustrative portrait celebrating a confident, healthy smile" width={1472} height={1104} loading="lazy" /><div className="smile-shade" /><div className="container smile-content"><span className="eyebrow">SMALL STEPS. LIFE-CHANGING CONFIDENCE.</span><h2>Your Smile Is Personal.<br /><em>Your Care Should Be, Too.</em></h2><button className="pill solid-light" onClick={() => setBookingOpen(true)}>Let’s talk about your smile <ArrowUpRight size={17} /></button></div></section>
