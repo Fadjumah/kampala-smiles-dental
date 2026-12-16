@@ -6,6 +6,10 @@ const base = import.meta.env.BASE_URL;
 const whatsapp = "https://wa.me/256779535076?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment.";
 const mapUrl = "https://www.google.com/maps/search/?api=1&query=Turkish+Esthetic+Dental+Clinic+Kansanga+Kampala";
 
+function ToothMark() {
+  return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M32 16c-6-4-16-3-17 6-1 7 4 12 5 20 1 9 4 11 6 3l3-10c1-4 5-4 6 0l3 10c2 8 5 6 6-3 1-8 6-13 5-20-1-9-11-10-17-6Z" /><path d="m27 14 9 6" /></svg>;
+}
+
 type PageKey = "treatments" | "clinic" | "patient-care" | "contact";
 const pageInfo: Record<PageKey, { eyebrow: string; title: string; italic: string; intro: string }> = {
   treatments: { eyebrow: "DENTAL SERVICES", title: "Care for Every", italic: "Kind of Smile.", intro: "Explore the dental services offered at Turkish Esthetic Dental Clinic. The right option starts with a conversation and a clinical assessment." },
@@ -22,7 +26,7 @@ const serviceDetails = [
 ];
 
 function Header() {
-  return <><div className="topbar"><div className="container topbar-inner"><span><strong>Dental care in Kampala</strong><i />Kansanga, Ggaba Road</span><a href={mapUrl} target="_blank" rel="noreferrer"><MapPin size={12}/> Get directions <ArrowUpRight size={12}/></a></div></div><header className="site-header page-header"><div className="container header-inner"><Link to="/" className="brand"><span className="page-brand-mark">✦</span><span>turkish esthetic<small>D E N T A L  C L I N I C</small></span></Link><nav className="desktop-nav" aria-label="Main navigation"><Link to="/">Home</Link><Link to="/treatments">Treatments</Link><Link to="/clinic">Our Clinic</Link><Link to="/patient-care">Patient Care</Link><Link to="/contact">Contact</Link></nav><a className="pill solid-navy header-book" href={whatsapp} target="_blank" rel="noreferrer">Enquire now <ArrowUpRight size={15}/></a></div><nav className="page-mobile-nav" aria-label="Mobile navigation"><Link to="/">Home</Link><Link to="/treatments">Treatments</Link><Link to="/clinic">Our Clinic</Link><Link to="/patient-care">Patient Care</Link><Link to="/contact">Contact</Link></nav></header></>;
+  return <><div className="topbar"><div className="container topbar-inner"><span><strong>Dental care in Kampala</strong><i />Kansanga, Ggaba Road</span><a href={mapUrl} target="_blank" rel="noreferrer"><MapPin size={12}/> Get directions <ArrowUpRight size={12}/></a></div></div><header className="site-header page-header"><div className="container header-inner"><Link to="/" className="brand"><span className="page-brand-mark"><ToothMark /></span><span>turkish esthetic<small>D E N T A L  C L I N I C</small></span></Link><nav className="desktop-nav" aria-label="Main navigation"><Link to="/">Home</Link><Link to="/treatments">Treatments</Link><Link to="/clinic">Our Clinic</Link><Link to="/patient-care">Patient Care</Link><Link to="/contact">Contact</Link></nav><a className="pill solid-navy header-book" href={whatsapp} target="_blank" rel="noreferrer">Enquire now <ArrowUpRight size={15}/></a></div><nav className="page-mobile-nav" aria-label="Mobile navigation"><Link to="/">Home</Link><Link to="/treatments">Treatments</Link><Link to="/clinic">Our Clinic</Link><Link to="/patient-care">Patient Care</Link><Link to="/contact">Contact</Link></nav></header></>;
 }
 
 function Footer() {
