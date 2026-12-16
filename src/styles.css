@@ -536,11 +536,11 @@ footer { background: var(--secondary); padding: 48px 0 20px; }
 .veneer-showcase-pagination i:nth-child(3) { animation-delay:12s; }
 .veneer-showcase-pagination i:nth-child(4) { animation-delay:18s; }
 @keyframes veneerSlideLeft {
-  0%,20% { transform:translateX(0); }
-  25%,45% { transform:translateX(-20%); }
-  50%,70% { transform:translateX(-40%); }
-  75%,95% { transform:translateX(-60%); }
-  100% { transform:translateX(-80%); }
+  0% { transform:translateX(0); }
+  5%,25% { transform:translateX(-20%); }
+  30%,50% { transform:translateX(-40%); }
+  55%,75% { transform:translateX(-60%); }
+  80%,100% { transform:translateX(-80%); }
 }
 @keyframes veneerProgress {
   0%,24% { background:rgba(255,255,255,.95); }
