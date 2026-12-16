@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock3, HeartHandshake, MapPin, Menu, MessageCircle, Phone, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock3, HeartHandshake, MapPin, Menu, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
 // Use repository-local images: Lovable's /__l5e asset proxy is not available on GitHub Pages.
 const reception = { url: `${import.meta.env.BASE_URL}clinic-reception.png` };
 const treatment = { url: `${import.meta.env.BASE_URL}clinic-treatment.png` };
@@ -81,7 +81,7 @@ function Index() {
       </header>
       <main className="hero container"><div className="hero-copy"><span className="eyebrow hero-eyebrow"><span /> DENTAL CLINIC IN KAMPALA</span><h1>A New <em>Smile,</em><br />A New <em>Confidence.</em></h1><p>Thoughtful dental care. Beautiful, healthy smiles.<br className="desktop-break" /> Right here in the heart of Kansanga.</p><div className="hero-actions"><button className="pill solid-light" onClick={() => setBookingOpen(true)}><CalendarDays size={17} /> Book an Appointment <ArrowUpRight size={16} /></button><a className="pill glass" href={`${import.meta.env.BASE_URL}treatments/`}>Explore Treatments <ArrowUpRight size={17} /></a></div></div><div className="hero-bottom"><span>KANSANGA, KAMPALA <i /> DENTAL CARE <i /> HEALTHY SMILES</span><a href={`${import.meta.env.BASE_URL}treatments/`}>SCROLL TO DISCOVER <ArrowDown size={15} /></a><span className="hero-bottom-note">Care that puts you first.</span></div></main>
     </div>
-    <section className="care-strip"><div className="container care-strip-inner"><div><ShieldCheck /><span>Comfort-focused care<small>A reassuring approach at every step</small></span></div><div><Sparkles /><span>A smile that feels like you<small>Personalised to your dental needs</small></span></div><div><MapPin /><span>Right here in Kansanga<small>Ggaba Road, near KIU</small></span></div></div></section>
+    <section className="care-strip"><div className="container care-strip-inner"><div><ShieldCheck /><span>Comfort-focused care<small>A reassuring approach at every step</small></span></div><div><Tooth /><span>A smile that feels like you<small>Personalised to your dental needs</small></span></div><div><MapPin /><span>Right here in Kansanga<small>Ggaba Road, near KIU</small></span></div></div></section>
     <section id="treatments" ref={treatmentSectionRef} className="section treatments-section"><div className="container"><div className="section-heading"><div><span className="eyebrow">CARE FOR EVERY SMILE</span><h2>Modern Care,<br /><em>Healthy Smiles.</em></h2></div><div className="heading-aside"><p>From everyday dental care to a more confident smile.<br />Your journey starts with a conversation.</p><a className="text-link" href={`${import.meta.env.BASE_URL}treatments/`}>Explore our treatments <ArrowUpRight size={17} /></a></div></div><div id="treatment-cards" className={`treatment-carousel-viewport ${treatmentsInView ? 'is-animating' : ''}`} aria-label="Featured dental treatments">
       <div className="treatment-grid">
         {[...services, ...services].map((service, slideIndex) => {
