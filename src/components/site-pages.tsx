@@ -48,7 +48,7 @@ export function SitePage({ page }: { page: PageKey }) {
         setCareCarouselInView(true);
         observer.disconnect();
       }
-    }, { threshold: 0.12 });
+    }, { threshold: 0.01 });
     observer.observe(carousel);
     return () => observer.disconnect();
   }, [page, careCarouselInView]);
