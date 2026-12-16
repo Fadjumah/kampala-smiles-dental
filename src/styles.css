@@ -502,3 +502,23 @@ footer { background: var(--secondary); padding: 48px 0 20px; }
  .page-mobile-nav { display:flex; flex-wrap:wrap; gap:0 18px; padding:0 20px 15px; background:var(--primary); color:var(--primary-foreground); }
  .page-mobile-nav a { font-size:11px; padding:8px 0; }
 }
+
+
+/* Premium two-image porcelain veneer visual */
+.veneer-showcase { position:relative; width:100%; height:420px; overflow:hidden; border-radius:7px; isolation:isolate; background:#172b42; box-shadow:0 24px 65px rgba(14,31,51,.18); }
+.veneer-showcase-images,.veneer-frame,.veneer-showcase-shade { position:absolute; inset:0; width:100%; height:100%; }
+.veneer-frame { object-fit:cover; object-position:center; opacity:0; transform:scale(1.08); animation:veneerCrossfade 14s ease-in-out infinite; }
+.veneer-frame-one { animation-delay:0s; }
+.veneer-frame-two { animation-delay:7s; }
+.veneer-showcase-shade { z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(9,22,37,.03) 35%,rgba(9,22,37,.78) 100%); }
+.veneer-showcase-caption { position:absolute; z-index:2; left:30px; right:30px; bottom:35px; display:flex; flex-direction:column; gap:8px; color:white; }
+.veneer-showcase-caption span { font-size:8px; letter-spacing:2.4px; font-weight:600; color:rgba(255,255,255,.8); }
+.veneer-showcase-caption strong { font-family:inherit; font-size:clamp(21px,2.7vw,30px); line-height:1.15; font-weight:500; letter-spacing:-.7px; }
+.veneer-showcase-caption small { font-size:10px; color:rgba(255,255,255,.76); letter-spacing:.5px; }
+.veneer-showcase-pagination { position:absolute; z-index:3; top:22px; right:22px; display:flex; gap:6px; }
+.veneer-showcase-pagination i { display:block; width:19px; height:2px; border-radius:4px; background:rgba(255,255,255,.55); animation:veneerIndicator 14s linear infinite; }
+.veneer-showcase-pagination i+ i { animation-delay:7s; }
+@keyframes veneerCrossfade { 0%,5% { opacity:0; transform:scale(1.08); } 12%,43% { opacity:1; transform:scale(1.015); } 50%,100% { opacity:0; transform:scale(1); } }
+@keyframes veneerIndicator { 0%,49% { background:rgba(255,255,255,.95); } 50%,100% { background:rgba(255,255,255,.35); } }
+@media(max-width:760px) { .veneer-showcase { height:340px; } .veneer-showcase-caption { left:22px; right:22px; bottom:25px; } }
+@media(prefers-reduced-motion:reduce) { .veneer-frame,.veneer-showcase-pagination i { animation:none; } .veneer-frame-one { opacity:1; transform:none; } .veneer-frame-two { display:none; } }
