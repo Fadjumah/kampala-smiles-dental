@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, MapPin, MessageCircle, Phone, Tooth, Clock3, ShieldCheck, HeartHandshake, CalendarDays } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, MessageCircle, Phone, Clock3, ShieldCheck, HeartHandshake } from "lucide-react";
 
 const base = import.meta.env.BASE_URL;
 const whatsapp = "https://wa.me/256779535076?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment.";
