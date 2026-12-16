@@ -494,3 +494,11 @@ footer { background: var(--secondary); padding: 48px 0 20px; }
  .page-contact-details { border-left:0; border-top:1px solid var(--border); padding:28px 0 0; }
  .page-note-band h2 { font-size:27px; }
 }
+
+.page-mobile-nav { display:none; }
+@media(max-width:760px) {
+ .page-header .header-inner { height:70px; }
+ .page-header .desktop-nav { display:none; }
+ .page-mobile-nav { display:flex; flex-wrap:wrap; gap:0 18px; padding:0 20px 15px; background:var(--primary); color:var(--primary-foreground); }
+ .page-mobile-nav a { font-size:11px; padding:8px 0; }
+}
